@@ -50,3 +50,6 @@ cdef class PyMesh3D:
             out_val = PyVec2D.wrap(c_objs[i])
             out_arr.append(out_val)
         return out_arr
+
+# Alias for backward compatibility
+PyMesh = PyMesh3D

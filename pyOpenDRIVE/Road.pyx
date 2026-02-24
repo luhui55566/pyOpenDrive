@@ -149,19 +149,21 @@ cdef class PyRoad:
         return PyVec3D.wrap(self.unwrap().get_surface_pt(s, t, vn.unwrap() if vn != None else NULL))
 
     def get_lane_border_line(self, PyLane lane, const double s_start = 0, const double s_end = 0, const double eps = 0, const bool outer = True):
-        if s_start != 0 and s_end != 0:
+        if s_end != 0:
             return PyLine3D.wrap(self.unwrap().get_lane_border_line(lane.unwrap()[0], s_start, s_end, eps, outer))
         else:
             return PyLine3D.wrap(self.unwrap().get_lane_border_line(lane.unwrap()[0], eps, outer))
 
     def get_lane_mesh(self, PyLane lane, const double s_start = 0, const double s_end = 0, const double eps = 0, outline_indices = []):
         cdef vector[uint32_t] c_vec
+        cdef unsigned int idx
         for i in range(len(outline_indices)):
-            c_vec.push_back(<uint32_t>outline_indices[i])
-        if s_start != 0 and s_end != 0:
+            idx = <unsigned int>int(outline_indices[i])
+            c_vec.push_back(<uint32_t>idx)
+        if s_end != 0:
             return PyMesh3D.wrap(self.unwrap().get_lane_mesh(lane.unwrap()[0], s_start, s_end, eps, &c_vec))
         else:
-            return PyMesh3D.wrap(self.unwrap().get_lane_mesh(lane.unwrap()[0], eps, &c_vec))     
+            return PyMesh3D.wrap(self.unwrap().get_lane_mesh(lane.unwrap()[0], eps, &c_vec))
 
     def get_roadmark_mesh(self, PyLane lane, PyRoadMark roadmark, const double eps):
         return PyMesh3D.wrap(self.unwrap().get_roadmark_mesh(lane.unwrap()[0], roadmark.unwrap()[0], eps))
@@ -173,7 +175,7 @@ cdef class PyRoad:
         return PyMesh3D.wrap(self.unwrap().get_road_object_mesh(road_object.unwrap()[0], eps))
 
     def approximate_lane_border_linear(self, PyLane lane, const double s_start = 0, const double s_end = 0, const double eps = 0, const bool outer = True):
-        if s_start != 0 and s_end != 0:
+        if s_end != 0:
             return self.unwrap().approximate_lane_border_linear(lane.unwrap()[0], s_start, s_end, eps, outer)
         else:
             return self.unwrap().approximate_lane_border_linear(lane.unwrap()[0], eps, outer)

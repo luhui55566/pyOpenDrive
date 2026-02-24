@@ -6,6 +6,7 @@ from pyOpenDRIVE.Road import PyRoad
 from pyOpenDRIVE.RoadMark import PyRoadMark
 
 import sys
+from typing import List
 
 if (len(sys.argv) < 2):
     print("ERROR: too few arguments\n")
@@ -29,7 +30,7 @@ for road in odr_map.get_roads():
             lane_mesh: PyMesh = road.get_lane_mesh(lane=lane, eps=eps)
             lane_pts.extend(lane_mesh.vertices)
 
-            roadmarks: list[PyRoadMark] = lane.get_roadmarks(s_start, s_end)
+            roadmarks: List[PyRoadMark] = lane.get_roadmarks(s_start, s_end)
             for roadmark in roadmarks:
                 roadmark_mesh: PyMesh = road.get_roadmark_mesh(lane, roadmark, eps)
                 roadmark_pts.extend(roadmark_mesh.vertices)
