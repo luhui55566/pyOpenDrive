@@ -22,6 +22,22 @@ cdef class PyHeightOffset:
     def outer(self):
         return self.unwrap().outer
 
+cdef class PyLaneSpeedRecord:
+    def __cinit__(self, double s_offset = 0, string max = "", string unit = ""):
+        self.c_self = make_shared[LaneSpeedRecord](s_offset, max, unit)
+
+    @property
+    def s_offset(self):
+        return self.unwrap().s_offset
+
+    @property
+    def max(self):
+        return self.unwrap().max
+
+    @property
+    def unit(self):
+        return self.unwrap().unit
+
 cdef class PyLaneKey:
     def __cinit__(self, string road_id = "", double lanesection_s0 = 0, int lane_id = 0):
         if road_id != "":
@@ -110,3 +126,11 @@ cdef class PyLane:
             out_set.add(PyRoadMarkGroup.wrap(dereference(iter)))
             postincrement(iter)
         return out_set
+
+    @property
+    def speed_records(self):
+        out_list = []
+        cdef vector[LaneSpeedRecord] c_vec = self.unwrap().speed_records
+        for i in range(c_vec.size()):
+            out_list.append(PyLaneSpeedRecord.wrap(c_vec[i]))
+        return out_list

@@ -22,6 +22,15 @@ struct HeightOffset
     double outer = 0;
 };
 
+struct LaneSpeedRecord : public XmlNode
+{
+    LaneSpeedRecord(double s_offset, std::string max, std::string unit);
+    
+    double      s_offset = 0;
+    std::string max = "";
+    std::string unit = "";
+};
+
 struct LaneKey
 {
     LaneKey(std::string road_id, double lanesection_s0, int lane_id);
@@ -51,6 +60,7 @@ struct Lane : public XmlNode
 
     std::map<double, HeightOffset> s_to_height_offset;
     std::set<RoadMarkGroup>        roadmark_groups;
+    std::vector<LaneSpeedRecord>   speed_records;
 };
 
 } // namespace odr

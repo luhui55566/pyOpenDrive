@@ -472,6 +472,17 @@ OpenDriveMap::OpenDriveMap(const std::string& xodr_file,
 
                     lane.roadmark_groups.emplace(std::move(roadmark_group));
                 }
+                
+                /* parse lane-level speed records */
+                for (pugi::xml_node speed_node : lane_node.children("speed"))
+                {
+                    const double s_offset = speed_node.attribute("sOffset").as_double(0.0);
+                    const std::string max = speed_node.attribute("max").as_string("");
+                    const std::string unit = speed_node.attribute("unit").as_string("m/s");
+                    LaneSpeedRecord lane_speed(s_offset, max, unit);
+                    lane_speed.xml_node = speed_node;
+                    lane.speed_records.push_back(std::move(lane_speed));
+                }
             }
 
             /* derive lane borders from lane widths */

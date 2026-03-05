@@ -9,6 +9,8 @@ namespace odr
 
 HeightOffset::HeightOffset(double inner, double outer) : inner(inner), outer(outer) {}
 
+LaneSpeedRecord::LaneSpeedRecord(double s_offset, std::string max, std::string unit) : s_offset(s_offset), max(max), unit(unit) {}
+
 LaneKey::LaneKey(std::string road_id, double lanesection_s0, int lane_id) : road_id(road_id), lanesection_s0(lanesection_s0), lane_id(lane_id) {}
 
 std::string LaneKey::to_string() const { return string_format("%s/%f/%d", this->road_id.c_str(), this->lanesection_s0, this->lane_id); }

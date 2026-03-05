@@ -20,6 +20,13 @@ cdef extern from "Lane.h" namespace "odr":
         double inner
         double outer
 
+    cdef cppclass LaneSpeedRecord:
+        LaneSpeedRecord(double s_offset, string max, string unit) except +
+
+        double s_offset
+        string max
+        string unit
+
     cdef cppclass LaneKey:
         LaneKey(string road_id, double lanesection_s0, int lane_id) except +
         string to_string() const
@@ -46,6 +53,7 @@ cdef extern from "Lane.h" namespace "odr":
 
         map[double, HeightOffset] s_to_height_offset
         libcpp_set[RoadMarkGroup] roadmark_groups
+        vector[LaneSpeedRecord] speed_records
 
 cdef class PyLane:
     @staticmethod
@@ -70,6 +78,18 @@ cdef class PyHeightOffset:
         return this.c_self.get()
 
     cdef shared_ptr[HeightOffset] c_self
+
+cdef class PyLaneSpeedRecord:
+    @staticmethod
+    cdef inline PyLaneSpeedRecord wrap(const LaneSpeedRecord& c_obj):
+        temp = PyLaneSpeedRecord()
+        temp.c_self = make_shared[LaneSpeedRecord](c_obj)
+        return temp
+
+    cdef inline LaneSpeedRecord* unwrap(this):
+        return this.c_self.get()
+
+    cdef shared_ptr[LaneSpeedRecord] c_self
 
 cdef class PyLaneKey:
     @staticmethod

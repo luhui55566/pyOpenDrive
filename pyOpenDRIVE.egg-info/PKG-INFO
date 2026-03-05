@@ -1,0 +1,11 @@
+Metadata-Version: 2.1
+Name: pyOpenDRIVE
+Version: 0.1.0
+Summary: Python wrapper of libOpenDRIVE implemented via Cython
+Author: pageldev
+License: MIT
+Requires-Python: >=3.7
+License-File: LICENSE
+Requires-Dist: numpy
+
+pyOpenDRIVE is a Python wrapper of libOpenDRIVE implemented via Cython. It provides parsing of OpenDRIVE files and generation of 3D models, targeting OpenDRIVE version 1.4.
